@@ -3,327 +3,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude × Soomgo — 마케팅 자동화 아카이브</title>
+<title>Claude × Soomgo — 업무 효율 개선 프로젝트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ── RESET & VARS (LIGHT MODE) ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-:root {
-  --bg:      #F4F5F8;
-  --bg2:     #FFFFFF;
-  --bg3:     #F0F1F5;
-  --bg4:     #E8EAF0;
-  --border:  rgba(0,0,0,0.08);
-  --border2: rgba(0,0,0,0.13);
-  --text:    #181A22;
-  --text2:   #4A4E63;
-  --text3:   #9096B0;
-  --purple:       #6D4FE8;
-  --purple-soft:  rgba(109,79,232,0.10);
-  --teal:         #0AA888;
-  --teal-soft:    rgba(10,168,136,0.10);
-  --amber:        #D97706;
-  --amber-soft:   rgba(217,119,6,0.10);
-  --pink:         #DB2777;
-  --pink-soft:    rgba(219,39,119,0.10);
-  --shadow:       0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
-  --font: 'Noto Sans KR', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
+:root{
+  --bg:#F4F5F8;--bg2:#FFFFFF;--bg3:#F0F1F5;--bg4:#E8EAF0;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.13);
+  --text:#181A22;--text2:#4A4E63;--text3:#9096B0;
+  --purple:#6D4FE8;--purple-soft:rgba(109,79,232,0.10);
+  --teal:#0AA888;--teal-soft:rgba(10,168,136,0.10);
+  --amber:#D97706;--amber-soft:rgba(217,119,6,0.10);
+  --pink:#DB2777;--pink-soft:rgba(219,39,119,0.10);
+  --shadow:0 1px 4px rgba(0,0,0,0.07),0 4px 16px rgba(0,0,0,0.04);
+  --font:'Noto Sans KR',sans-serif;
+  --mono:'JetBrains Mono',monospace;
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.7; min-height: 100vh; }
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.7;min-height:100vh}
 
-/* ── TOP NAV ── */
-.top-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(244,245,248,0.94);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 24px;
-  display: flex; align-items: center; gap: 0;
+/* ── NAV ── */
+.top-nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(244,245,248,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;flex-wrap:wrap;
 }
-.nav-brand {
-  font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
-  color: var(--text2); padding: 16px 20px 16px 0;
-  border-right: 1px solid var(--border);
-  margin-right: 4px; white-space: nowrap;
+.nav-brand{
+  font-size:13px;font-weight:700;letter-spacing:0.5px;
+  color:var(--text2);padding:14px 16px 14px 20px;
+  border-right:1px solid var(--border);
+  white-space:nowrap;
 }
-.nav-brand span { color: var(--purple); }
-.tab-btn {
-  background: none; border: none; cursor: pointer;
-  font-family: var(--font); font-size: 13px; font-weight: 600;
-  color: var(--text3); padding: 16px 18px;
-  position: relative; transition: color 0.2s;
-  white-space: nowrap;
+.nav-brand span{color:var(--purple)}
+.nav-tabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav-tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  background:none;border:none;cursor:pointer;
+  font-family:var(--font);font-size:13px;font-weight:600;
+  color:var(--text3);padding:14px 16px;
+  position:relative;transition:color 0.2s;
+  white-space:nowrap;flex-shrink:0;
 }
-.tab-btn::after {
-  content: ''; position: absolute; bottom: 0; left: 18px; right: 18px;
-  height: 2px; background: var(--purple); border-radius: 2px 2px 0 0;
-  transform: scaleX(0); transition: transform 0.2s;
+.tab-btn::after{
+  content:'';position:absolute;bottom:0;left:12px;right:12px;
+  height:2px;background:var(--purple);border-radius:2px 2px 0 0;
+  transform:scaleX(0);transition:transform 0.2s;
 }
-.tab-btn.active { color: var(--text); }
-.tab-btn.active::after { transform: scaleX(1); }
-.tab-btn:hover { color: var(--text2); }
+.tab-btn.active{color:var(--text)}
+.tab-btn.active::after{transform:scaleX(1)}
 
 /* ── TAB PANELS ── */
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
+.tab-panel{display:none}
+.tab-panel.active{display:block}
 
-/* ══════════════════════════════
-   TAB 1 — PROJECTS
-══════════════════════════════ */
-.t1-hero {
-  background: linear-gradient(155deg, #EDE9FD 0%, #E6F4F1 50%, #F0F4FF 100%);
-  padding: 72px 24px 60px;
-  text-align: center;
-  position: relative; overflow: hidden;
-  border-bottom: 1px solid var(--border);
+/* ── HERO ── */
+.t1-hero{
+  background:linear-gradient(155deg,#EDE9FD 0%,#E6F4F1 55%,#F0F4FF 100%);
+  padding:52px 20px 48px;text-align:center;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
 }
-.t1-hero::before {
-  content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
-  width: 500px; height: 350px;
-  background: radial-gradient(ellipse, rgba(109,79,232,0.08) 0%, transparent 70%);
+.t1-hero::before{
+  content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:400px;height:300px;
+  background:radial-gradient(ellipse,rgba(109,79,232,0.08) 0%,transparent 70%);
+  pointer-events:none;
 }
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
-  color: var(--purple); text-transform: uppercase;
-  background: var(--purple-soft); padding: 5px 14px; border-radius: 20px;
-  margin-bottom: 20px;
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:700;letter-spacing:2.5px;
+  color:var(--purple);text-transform:uppercase;
+  background:var(--purple-soft);padding:4px 12px;border-radius:20px;
+  margin-bottom:16px;
 }
-.hero-title { font-size: clamp(24px, 5vw, 40px); font-weight: 900; line-height: 1.2; margin-bottom: 16px; color: var(--text); }
-.hero-title em { font-style: normal; color: var(--purple); }
-.hero-desc { font-size: 15px; color: var(--text2); max-width: 560px; margin: 0 auto 36px; line-height: 1.7; }
-.hero-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 32px; }
-.hstat { text-align: center; }
-.hstat-n { font-family: var(--mono); font-size: 28px; font-weight: 600; color: var(--text); }
-.hstat-n span { color: var(--purple); font-size: 18px; }
-.hstat-l { font-size: 11px; color: var(--text3); margin-top: 3px; letter-spacing: 0.5px; }
+.hero-title{
+  font-size:clamp(22px,6vw,36px);font-weight:900;line-height:1.25;
+  margin-bottom:14px;color:var(--text);
+}
+.hero-title em{font-style:normal;color:var(--purple)}
+.hero-desc{font-size:14px;color:var(--text2);max-width:520px;margin:0 auto 32px;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:24px}
+.hstat{text-align:center}
+.hstat-n{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--text)}
+.hstat-n span{color:var(--purple);font-size:16px}
+.hstat-l{font-size:11px;color:var(--text3);margin-top:2px;letter-spacing:0.3px}
 
-.t1-section { max-width: 860px; margin: 0 auto; padding: 48px 24px 0; }
-.section-eyebrow {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 28px;
-  padding-bottom: 14px; border-bottom: 1px solid var(--border);
-}
-.sec-icon { font-size: 18px; }
-.sec-title { font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
-.sec-badge { margin-left: auto; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; }
-.c-purple .sec-title { color: var(--purple); }
-.c-purple .sec-badge { background: var(--purple-soft); color: var(--purple); }
-.c-teal .sec-title { color: var(--teal); }
-.c-teal .sec-badge { background: var(--teal-soft); color: var(--teal); }
+/* ── SECTION ── */
+.t1-section{max-width:760px;margin:0 auto;padding:40px 16px 0}
 
-/* project card */
-.proj-card {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 14px; padding: 28px; margin-bottom: 16px;
-  position: relative; overflow: hidden;
-  box-shadow: var(--shadow);
+.section-eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:24px;
+  padding-bottom:12px;border-bottom:1px solid var(--border);
 }
-.proj-card::before {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-  width: 3px; background: var(--accent, var(--purple));
-}
-.proj-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
-.proj-num {
-  font-family: var(--mono); font-size: 10px; font-weight: 600;
-  color: var(--text3); letter-spacing: 1.5px;
-  background: var(--bg3); padding: 4px 8px; border-radius: 6px;
-  flex-shrink: 0; margin-top: 3px;
-}
-.proj-title { font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.3; }
-.proj-sub { font-size: 11px; color: var(--text3); margin-top: 3px; font-family: var(--mono); }
-.proj-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 20px; }
-.tag {
-  font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px;
-  background: var(--bg3); color: var(--text3); border: 1px solid var(--border);
-  letter-spacing: 0.3px;
-}
-.proj-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-@media (max-width: 600px) { .proj-body { grid-template-columns: 1fr; } }
-.proj-col-title { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; }
-.bullet-list { list-style: none; }
-.bullet-list li {
-  font-size: 13px; color: var(--text2); line-height: 1.6;
-  padding: 5px 0 5px 16px; position: relative; border-bottom: 1px solid var(--border);
-}
-.bullet-list li:last-child { border-bottom: none; }
-.bullet-list li::before {
-  content: ''; position: absolute; left: 0; top: 13px;
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--accent, var(--purple));
-}
-.bullet-list li strong { color: var(--text); font-weight: 600; }
+.sec-icon{font-size:16px}
+.sec-title{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+.sec-badge{margin-left:auto;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:0.5px;white-space:nowrap}
+.c-purple .sec-title{color:var(--purple)}
+.c-purple .sec-badge{background:var(--purple-soft);color:var(--purple)}
+.c-teal .sec-title{color:var(--teal)}
+.c-teal .sec-badge{background:var(--teal-soft);color:var(--teal)}
 
-.result-box {
-  margin-top: 16px; background: #F8F9FF; border: 1px solid #E0E4F8;
-  border-radius: 10px; padding: 14px 16px;
+/* ── PROJECT CARD ── */
+.proj-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:14px;padding:22px 20px;margin-bottom:14px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);
 }
-.result-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
-.result-code { font-family: var(--mono); font-size: 11px; color: #0A7A5A; line-height: 1.8; white-space: pre-wrap; }
-
-.improve-block {
-  margin-top: 16px; padding: 14px 16px;
-  background: rgba(217,119,6,0.05); border: 1px solid rgba(217,119,6,0.15);
-  border-radius: 10px;
+.proj-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--accent,var(--purple));
 }
-.improve-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
-.improve-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
-
-.retro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 580px) { .retro-grid { grid-template-columns: 1fr; } }
-.retro-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
-.retro-card.good { border-top: 2px solid var(--teal); }
-.retro-card.bad  { border-top: 2px solid #DC2626; }
-.retro-card-title { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
-.retro-card.good .retro-card-title { color: var(--teal); }
-.retro-card.bad  .retro-card-title { color: #DC2626; }
-.retro-item { font-size: 13px; color: var(--text2); padding: 7px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
-.retro-item:last-child { border-bottom: none; }
-.retro-item strong { color: var(--text); display: block; font-size: 12px; margin-bottom: 2px; }
-
-.closing-quote {
-  margin-top: 32px; margin-bottom: 60px;
-  padding: 28px 32px;
-  background: linear-gradient(135deg, rgba(109,79,232,0.06), rgba(10,168,136,0.05));
-  border: 1px solid var(--border); border-radius: 14px;
-  font-size: 15px; color: var(--text2); line-height: 1.8;
-  box-shadow: var(--shadow);
+.proj-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.proj-num{
+  font-family:var(--mono);font-size:9px;font-weight:600;
+  color:var(--text3);letter-spacing:1.5px;
+  background:var(--bg3);padding:3px 7px;border-radius:5px;
+  flex-shrink:0;margin-top:4px;
 }
-.closing-quote strong { color: var(--text); }
+.proj-title{font-size:16px;font-weight:700;color:var(--text);line-height:1.3}
+.proj-sub{font-size:10px;color:var(--text3);margin-top:3px;font-family:var(--mono)}
 
-.mt-16 { margin-top: 16px; }
-.mt-24 { margin-top: 24px; }
-.mb-48 { margin-bottom: 48px; }
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.tag{
+  font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;
+  background:var(--bg3);color:var(--text3);border:1px solid var(--border);
+}
+
+/* ── 2 col on tablet+, 1 col on mobile ── */
+.proj-body{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.proj-body{grid-template-columns:1fr;gap:12px}}
+
+.proj-col-title{
+  font-size:9px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--text3);margin-bottom:8px;
+}
+.bullet-list{list-style:none}
+.bullet-list li{
+  font-size:13px;color:var(--text2);line-height:1.6;
+  padding:5px 0 5px 15px;position:relative;
+  border-bottom:1px solid var(--border);
+}
+.bullet-list li:last-child{border-bottom:none}
+.bullet-list li::before{
+  content:'';position:absolute;left:0;top:13px;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent,var(--purple));
+}
+.bullet-list li strong{color:var(--text);font-weight:600}
+
+.result-box{
+  margin-top:14px;background:#F8F9FF;border:1px solid #E0E4F8;
+  border-radius:10px;padding:12px 14px;
+}
+.result-label{
+  font-size:9px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--text3);margin-bottom:6px;
+}
+.result-code{font-family:var(--mono);font-size:11px;color:#0A7A5A;line-height:1.8;white-space:pre-wrap}
+
+.improve-block{
+  margin-top:14px;padding:12px 14px;
+  background:rgba(217,119,6,0.05);border:1px solid rgba(217,119,6,0.15);
+  border-radius:10px;
+}
+.improve-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.improve-text{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ── RETRO ── */
+.retro-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.retro-grid{grid-template-columns:1fr}}
+
+.retro-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;padding:18px;box-shadow:var(--shadow);
+}
+.retro-card.good{border-top:2px solid var(--teal)}
+.retro-card.bad{border-top:2px solid #DC2626}
+.retro-card-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.retro-card.good .retro-card-title{color:var(--teal)}
+.retro-card.bad  .retro-card-title{color:#DC2626}
+.retro-item{font-size:13px;color:var(--text2);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.5}
+.retro-item:last-child{border-bottom:none}
+.retro-item strong{color:var(--text);display:block;font-size:12px;margin-bottom:1px}
+
+.closing-quote{
+  margin-top:28px;margin-bottom:60px;padding:24px 24px;
+  background:linear-gradient(135deg,rgba(109,79,232,0.06),rgba(10,168,136,0.05));
+  border:1px solid var(--border);border-radius:14px;
+  font-size:14px;color:var(--text2);line-height:1.8;box-shadow:var(--shadow);
+}
+.closing-quote strong{color:var(--text)}
+
+.mt-14{margin-top:14px}
+.mt-24{margin-top:24px}
+.mb-48{margin-bottom:48px}
 
 /* ══════════════════════════════
    TAB 2 — SERVICE ID LOOKUP
 ══════════════════════════════ */
-.t2-wrap { max-width: 600px; margin: 0 auto; padding: 40px 20px 60px; }
-.t2-header { text-align: center; margin-bottom: 32px; }
-.t2-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-.t2-desc { font-size: 13px; color: var(--text2); }
-.t2-desc span { color: var(--purple); font-weight: 600; }
+.t2-wrap{max-width:560px;margin:0 auto;padding:32px 16px 60px}
+.t2-header{text-align:center;margin-bottom:24px}
+.t2-title{font-size:20px;font-weight:800;margin-bottom:6px}
+.t2-desc{font-size:13px;color:var(--text2)}
+.t2-desc span{color:var(--purple);font-weight:600}
 
-.chat-window {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 18px; overflow: hidden;
-  display: flex; flex-direction: column; height: 520px;
-  box-shadow: var(--shadow);
+.chat-window{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;height:520px;
+  box-shadow:var(--shadow);
 }
-.chat-topbar {
-  background: var(--bg3); border-bottom: 1px solid var(--border);
-  padding: 14px 18px; display: flex; align-items: center; gap: 10px;
+.chat-topbar{
+  background:var(--bg3);border-bottom:1px solid var(--border);
+  padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;
 }
-.bot-avatar {
-  width: 32px; height: 32px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--purple), var(--teal));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px; flex-shrink: 0;
+.bot-avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;
 }
-.bot-name { font-size: 13px; font-weight: 700; color: var(--text); }
-.bot-status { font-size: 11px; color: var(--teal); }
-.online-dot { width: 7px; height: 7px; background: var(--teal); border-radius: 50%; display: inline-block; margin-right: 4px; }
+.bot-name{font-size:13px;font-weight:700;color:var(--text)}
+.bot-status{font-size:11px;color:var(--teal)}
+.online-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;display:inline-block;margin-right:3px}
 
-.chat-messages {
-  flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px;
+.chat-messages{
+  flex:1;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:10px;
 }
-.chat-messages::-webkit-scrollbar { width: 4px; }
-.chat-messages::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+.chat-messages::-webkit-scrollbar{width:3px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 
-.t2-msg { display: flex; gap: 8px; max-width: 88%; }
-.t2-msg.user { align-self: flex-end; flex-direction: row-reverse; }
-.t2-bubble {
-  padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6;
-}
-.t2-msg.bot  .t2-bubble { background: var(--bg3); color: var(--text); border: 1px solid var(--border); border-radius: 4px 14px 14px 14px; }
-.t2-msg.user .t2-bubble { background: var(--purple); color: #fff; border-radius: 14px 4px 14px 14px; }
-.t2-msg-av {
-  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
-  display: flex; align-items: center; justify-content: center; font-size: 11px;
-}
-.t2-msg.bot  .t2-msg-av { background: linear-gradient(135deg, var(--purple), var(--teal)); }
-.t2-msg.user .t2-msg-av { background: var(--bg4); border: 1px solid var(--border2); color: var(--text2); }
+.t2-msg{display:flex;gap:7px;max-width:90%}
+.t2-msg.user{align-self:flex-end;flex-direction:row-reverse}
+.t2-bubble{padding:9px 13px;border-radius:14px;font-size:13px;line-height:1.6}
+.t2-msg.bot  .t2-bubble{background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:4px 14px 14px 14px}
+.t2-msg.user .t2-bubble{background:var(--purple);color:#fff;border-radius:14px 4px 14px 14px}
+.t2-msg-av{width:24px;height:24px;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:10px}
+.t2-msg.bot  .t2-msg-av{background:linear-gradient(135deg,var(--purple),var(--teal));color:#fff}
+.t2-msg.user .t2-msg-av{background:var(--bg4);border:1px solid var(--border2);color:var(--text2)}
 
-.result-row { font-family: var(--mono); font-size: 12px; padding: 3px 0; color: #0A7A5A; border-bottom: 1px solid var(--border); line-height: 1.7; }
-.result-row:last-child { border-bottom: none; }
-.result-id   { color: var(--text3); }
-.result-name { color: var(--text); font-weight: 600; }
-.result-cat  { color: var(--text2); font-size: 11px; }
+.result-row{font-family:var(--mono);font-size:11px;padding:3px 0;border-bottom:1px solid var(--border);line-height:1.7}
+.result-row:last-child{border-bottom:none}
+.result-id{color:var(--text3)}
+.result-name{color:var(--text);font-weight:600}
+.result-cat{color:var(--text2);font-size:10px}
 
-.quick-chips { padding: 10px 16px; display: flex; gap: 7px; flex-wrap: wrap; border-top: 1px solid var(--border); }
-.t2-chip {
-  font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px;
-  background: var(--bg3); color: var(--text2); border: 1px solid var(--border2);
-  cursor: pointer; transition: all 0.15s;
+.quick-chips{padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--border);flex-shrink:0}
+.t2-chip{
+  font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;
+  background:var(--bg3);color:var(--text2);border:1px solid var(--border2);
+  cursor:pointer;transition:all 0.15s;
 }
-.t2-chip:hover { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+.t2-chip:hover{background:var(--purple-soft);color:var(--purple);border-color:var(--purple)}
 
-.chat-input-row { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
-.t2-input {
-  flex: 1; background: var(--bg3); border: 1px solid var(--border2);
-  border-radius: 24px; padding: 10px 16px; color: var(--text);
-  font-family: var(--font); font-size: 13px; outline: none; transition: border-color 0.2s;
+.chat-input-row{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-shrink:0}
+.t2-input{
+  flex:1;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:24px;padding:9px 14px;color:var(--text);
+  font-family:var(--font);font-size:13px;outline:none;transition:border-color 0.2s;
 }
-.t2-input:focus { border-color: var(--purple); }
-.t2-input::placeholder { color: var(--text3); }
-.t2-send {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: var(--purple); border: none; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 15px; transition: opacity 0.2s; flex-shrink: 0; color: #fff;
+.t2-input:focus{border-color:var(--purple)}
+.t2-input::placeholder{color:var(--text3)}
+.t2-send{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--purple);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:#fff;flex-shrink:0;transition:opacity 0.2s;
 }
-.t2-send:hover { opacity: 0.85; }
-.t2-hint { margin-top: 16px; text-align: center; font-size: 12px; color: var(--text3); line-height: 1.7; }
+.t2-send:hover{opacity:0.85}
+.t2-hint{margin-top:14px;text-align:center;font-size:12px;color:var(--text3);line-height:1.7}
 
 /* ══════════════════════════════
-   TAB 3 — COPY GENERATOR (embedded)
+   TAB 3 — COPY GENERATOR
 ══════════════════════════════ */
-#copy-gen-frame {
-  width: 100%; border: none;
-  min-height: calc(100vh - 52px);
-  display: block;
+#copy-gen-frame{
+  width:100%;border:none;
+  min-height:calc(100vh - 52px);
+  display:block;
 }
 </style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
+<!-- NAV -->
 <nav class="top-nav">
   <div class="nav-brand"><span>Claude</span> × Soomgo</div>
-  <button class="tab-btn active" onclick="switchTab(0)">📋 프로젝트 기록</button>
-  <button class="tab-btn" onclick="switchTab(1)">🔍 서비스 ID 조회</button>
-  <button class="tab-btn" onclick="switchTab(2)">✍️ 광고 카피 생성</button>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">📋 프로젝트 기록</button>
+    <button class="tab-btn" onclick="switchTab(1)">🔍 서비스 ID 조회</button>
+    <button class="tab-btn" onclick="switchTab(2)">✍️ 광고 카피 생성</button>
+  </div>
 </nav>
 
-<!-- ══════════════════ TAB 1 ══════════════════ -->
+<!-- ══ TAB 1 ══ -->
 <div class="tab-panel active" id="tab0">
 
   <div class="t1-hero">
     <div class="hero-eyebrow">🗂 Project Archive</div>
-    <h1 class="hero-title">Claude와 함께한<br><em>마케팅 자동화 여정</em></h1>
-    <p class="hero-desc">숨고 마케팅팀에서 Claude AI와 협업해 만든 14개 프로젝트의 기록. 데이터 파이프라인·내부 툴·전략 기획·실무 자동화까지, 직접 만들고 부딪히며 쌓은 아카이브.</p>
+    <h1 class="hero-title">Claude를 활용한<br><em>업무 효율 개선 프로젝트</em></h1>
+    <p class="hero-desc">숨고 마케팅팀에서 Claude AI와 협업해 진행한 프로젝트 기록. 데이터 자동화·내부 툴·전략 기획·광고 카피까지.</p>
     <div class="hero-stats">
-      <div class="hstat"><div class="hstat-n">14<span>+</span></div><div class="hstat-l">총 프로젝트</div></div>
-      <div class="hstat"><div class="hstat-n">7<span>개</span></div><div class="hstat-l">Python 스크립트</div></div>
-      <div class="hstat"><div class="hstat-n">4<span>개</span></div><div class="hstat-l">배포 완료 툴</div></div>
+      <div class="hstat"><div class="hstat-n">9<span>+</span></div><div class="hstat-l">총 프로젝트</div></div>
+      <div class="hstat"><div class="hstat-n">5<span>개</span></div><div class="hstat-l">Python 스크립트</div></div>
+      <div class="hstat"><div class="hstat-n">3<span>개</span></div><div class="hstat-l">배포 완료 툴</div></div>
       <div class="hstat"><div class="hstat-n">1<span>건</span></div><div class="hstat-l">현재 운영 중</div></div>
     </div>
   </div>
 
-  <!-- PART A: Claude.ai -->
+  <!-- ── PART A: Claude.ai ── -->
   <div class="t1-section">
     <div class="section-eyebrow c-purple">
       <span class="sec-icon">💬</span>
-      <span class="sec-title">Claude.ai — 데이터 자동화 & 내부 툴</span>
-      <span class="sec-badge">Projects 01–10</span>
+      <span class="sec-title">Claude.ai</span>
+      <span class="sec-badge">Projects 01–06</span>
     </div>
 
+    <!-- P01 -->
     <div class="proj-card" style="--accent:#6D4FE8">
-      <div class="proj-header"><div class="proj-num">P 01</div><div><div class="proj-title">DA/APP 리포트 자동화</div><div class="proj-sub">숨고_리포트_자동화.py</div></div></div>
+      <div class="proj-header">
+        <div class="proj-num">P 01</div>
+        <div><div class="proj-title">DA/APP 리포트 자동화</div><div class="proj-sub">숨고_리포트_자동화.py</div></div>
+      </div>
       <div class="proj-tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Excel</span><span class="tag">pivot</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
@@ -335,36 +341,20 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
         </div>
         <div><div class="proj-col-title">기준 & 검증</div>
           <ul class="bullet-list">
-            <li><strong>기준:</strong> A열 "DB" 행 제거·컬럼 누락 시 0 채우기 정합성 확인</li>
+            <li><strong>기준:</strong> A열 "DB" 행 제거·컬럼 누락 0 채우기 정합성 확인</li>
             <li><strong>검증:</strong> 실제 대행사 파일로 피벗 수치 수동 대조</li>
           </ul>
         </div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">월 단위 파일명 PREFIX 매월 수동 수정 → 자동 감지 로직으로 개선 가능</div></div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">월 단위 파일명 PREFIX 매월 수동 수정 → 자동 감지 로직으로 개선 가능</div></div>
     </div>
 
+    <!-- P02 (구 P03) -->
     <div class="proj-card" style="--accent:#6D4FE8">
-      <div class="proj-header"><div class="proj-num">P 02</div><div><div class="proj-title">Airbridge 광고비 피벗 자동화</div><div class="proj-sub">airbridge_pivot.py</div></div></div>
-      <div class="proj-tags"><span class="tag">urllib</span><span class="tag">Sharelink CSV</span><span class="tag">VAT 처리</span><span class="tag">join</span></div>
-      <div class="proj-body">
-        <div><div class="proj-col-title">목적 & 결과물</div>
-          <ul class="bullet-list">
-            <li>Sharelink URL 2개 → <strong>매체+전환 통합 피벗</strong> 자동 생성</li>
-            <li>채널별 DA/APP/SA 분류, naver 제외 VAT ×1.1</li>
-          </ul>
-        </div>
-        <div><div class="proj-col-title">기준 & 검증</div>
-          <ul class="bullet-list">
-            <li><strong>핵심 기준:</strong> 전환값 이중 카운팅 완전 차단(used_c 집합)</li>
-            <li>조인 엔진 <strong>3회 재설계</strong> — 매 버전 실제 수치 대조</li>
-          </ul>
-        </div>
+      <div class="proj-header">
+        <div class="proj-num">P 02</div>
+        <div><div class="proj-title">BigQuery 고수 데이터 파이프라인</div><div class="proj-sub">v1(완전자동) / v2(반자동)</div></div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">Sharelink 만료 주기마다 URL 수동 교체 → Airbridge API 연동으로 완전 자동화</div></div>
-    </div>
-
-    <div class="proj-card" style="--accent:#6D4FE8">
-      <div class="proj-header"><div class="proj-num">P 03</div><div><div class="proj-title">BigQuery 고수 데이터 파이프라인</div><div class="proj-sub">v1(완전자동) / v2(반자동)</div></div></div>
       <div class="proj-tags"><span class="tag">BigQuery</span><span class="tag">GCP</span><span class="tag">UTM 분류</span><span class="tag">인코딩 fallback</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
@@ -380,31 +370,15 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
           </ul>
         </div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">30일 하드코딩 → 파라미터화 + cron/Airflow 연동으로 완전 자동화</div></div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">30일 하드코딩 → 파라미터화 + cron/Airflow 연동으로 완전 자동화</div></div>
     </div>
 
+    <!-- P03 (구 P05) -->
     <div class="proj-card" style="--accent:#0AA888">
-      <div class="proj-header"><div class="proj-num">P 04</div><div><div class="proj-title">서비스 ID ↔ 이름 조회 툴</div><div class="proj-sub">index.html · GitHub Pages 배포</div></div></div>
-      <div class="proj-tags"><span class="tag">HTML</span><span class="tag">JSON 1,144건</span><span class="tag">GitHub Pages</span></div>
-      <div class="proj-body">
-        <div><div class="proj-col-title">목적 & 결과물</div>
-          <ul class="bullet-list">
-            <li>Slack 봇 차단 → <strong>GitHub Pages 단일 파일</strong>로 우회</li>
-            <li>ID↔이름 양방향, 1:N 매핑 지원</li>
-          </ul>
-        </div>
-        <div><div class="proj-col-title">기준 & 검증</div>
-          <ul class="bullet-list">
-            <li><strong>기준:</strong> ID 55처럼 복수 매핑 케이스 누락 없이 표시</li>
-            <li>1,144건 중 샘플 30건 직접 검색 대조</li>
-          </ul>
-        </div>
+      <div class="proj-header">
+        <div class="proj-num">P 03</div>
+        <div><div class="proj-title">Airbridge 가이드 QnA 챗봇</div><div class="proj-sub">React Artifact · API 도입 제안서 PDF</div></div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">서비스 추가·변경 시 JSON 직접 편집 → Google Sheets 연동으로 관리 분리</div></div>
-    </div>
-
-    <div class="proj-card" style="--accent:#0AA888">
-      <div class="proj-header"><div class="proj-num">P 05</div><div><div class="proj-title">Airbridge 가이드 QnA 챗봇</div><div class="proj-sub">React Artifact · API 도입 제안서 PDF</div></div></div>
       <div class="proj-tags"><span class="tag">React</span><span class="tag">Claude API</span><span class="tag">JSON fallback 파서</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
@@ -420,84 +394,106 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
           </ul>
         </div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">API 키 확보 → Vercel 배포로 팀 전체 공유</div></div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">API 키 확보 → Vercel 배포로 팀 전체 공유</div></div>
     </div>
 
+    <!-- P04 (구 P07) -->
     <div class="proj-card" style="--accent:#D97706">
-      <div class="proj-header"><div class="proj-num">P 06</div><div><div class="proj-title">DA/APP 일일 성과 리포트 파이프라인</div><div class="proj-sub">report_builder.py · run_all.py</div></div></div>
-      <div class="proj-tags"><span class="tag">Google Sheets</span><span class="tag">7탭 Excel</span><span class="tag">GitHub Pages</span><span class="tag">Slack Webhook</span></div>
+      <div class="proj-header">
+        <div class="proj-num">P 04</div>
+        <div><div class="proj-title">마케팅 KPI 대시보드 목업</div><div class="proj-sub">Tableau 스타일 · Playwright PNG 캡처</div></div>
+      </div>
+      <div class="proj-tags"><span class="tag">MAU/DAU/LTV</span><span class="tag">채널 계층 테이블</span><span class="tag">Playwright</span><span class="tag">1600×900 PNG</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
           <ul class="bullet-list">
-            <li>분류 컬럼 기반 7탭 Excel 생성 완료</li>
-            <li>HTML 리포트 → GitHub Pages → Slack 알림 <strong>미완</strong></li>
+            <li>차트 4종 + 계층형 요청 테이블 <strong>정적 PNG</strong> 출력</li>
+            <li>Tableau/Looker 실제 구축 전 설계 기준 확정용</li>
           </ul>
         </div>
         <div><div class="proj-col-title">기준 & 검증</div>
           <ul class="bullet-list">
-            <li><strong>기준:</strong> Google Cloud 인증 없이 동작 — 인증 부담 제거 최우선</li>
-            <li>기존 구글시트 7탭 구조와 행·열 수 1:1 대조</li>
+            <li><strong>핵심 피드백:</strong> 인터랙티브 HTML → 정적 PNG로 방향 명확히 재설정</li>
+            <li>계층별 배경색·연간 요약 컬럼 구조 Tableau 화면과 대조</li>
           </ul>
         </div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">HTML 생성 + GitHub API 업로드 + Slack Webhook 3단계 완성 필요</div></div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">현재 샘플 수치 → BigQuery/Sheets 실데이터 연동 시 라이브 대시보드로 발전</div></div>
     </div>
 
+    <!-- P05 (구 P09) -->
     <div class="proj-card" style="--accent:#D97706">
-      <div class="proj-header"><div class="proj-num">P 07–08</div><div><div class="proj-title">KPI 대시보드 목업 · Asana URL 자동 교체</div><div class="proj-sub">Playwright PNG · Anthropic API × Asana MCP</div></div></div>
-      <div class="proj-tags"><span class="tag">Playwright</span><span class="tag">Asana MCP</span><span class="tag">Claude-in-Claude</span></div>
+      <div class="proj-header">
+        <div class="proj-num">P 05</div>
+        <div><div class="proj-title">5월 광고 예산 배분 전략</div><div class="proj-sub">Media Mix Planning · 17만 Request 목표</div></div>
+      </div>
+      <div class="proj-tags"><span class="tag">836M 예산</span><span class="tag">매체믹스</span><span class="tag">CPR</span><span class="tag">RRR</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
           <ul class="bullet-list">
-            <li>P07: Tableau 스타일 1600×900 PNG 목업</li>
-            <li>P08: Sharelink URL 교체 → Asana 태스크 자동 업데이트</li>
+            <li>DA 245M + APP 591M 예산 내 Request 극대화 배분</li>
+            <li>채널별 예측 → 162,398건 (목표 대비 95.5%)</li>
           </ul>
         </div>
         <div><div class="proj-col-title">기준 & 검증</div>
           <ul class="bullet-list">
-            <li>P07: 인터랙티브 HTML → 정적 PNG로 방향 명확히 재설정</li>
-            <li>P08: 네트워크 차단 → API+MCP Artifact 우회, JSON 파싱 fallback 적용</li>
+            <li><strong>기준:</strong> ±10M 조정 캡·ASA 5M 상한 등 제약 명세 후 계산</li>
+            <li>Google CAC 31% MoM 악화·Meta 안정 데이터 기반 배분 결정</li>
           </ul>
         </div>
       </div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">실적 데이터 자동 읽기 + 제약 조건 기반 최적화 반자동 툴로 발전 가능</div></div>
     </div>
 
+    <!-- P06 (구 광고카피 생성기) -->
     <div class="proj-card" style="--accent:#DB2777">
-      <div class="proj-header"><div class="proj-num">P 09–10</div><div><div class="proj-title">5월 매체믹스 전략 · 리타겟팅 카피 기획</div><div class="proj-sub">836M 예산 배분 · RT-A/RT-B 카피</div></div></div>
-      <div class="proj-tags"><span class="tag">CPR/RRR</span><span class="tag">±10M 캡</span><span class="tag">RT-A/RT-B</span><span class="tag">카피라이팅</span></div>
+      <div class="proj-header">
+        <div class="proj-num">P 06</div>
+        <div><div class="proj-title">광고 카피 자동 생성 툴</div><div class="proj-sub">soomgo_copy_generator · OpenAI GPT-4o</div></div>
+      </div>
+      <div class="proj-tags"><span class="tag">OpenAI API</span><span class="tag">요청 광고</span><span class="tag">고수 광고</span><span class="tag">11자 규칙</span><span class="tag">GitHub Pages</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
           <ul class="bullet-list">
-            <li>제약 조건 하 Request 극대화 → 162,398건 예측(목표 95.5%)</li>
-            <li>RT-A·RT-B 각 3종 내러티브 + 한 줄 압축 카피 최종안</li>
+            <li>서비스명 입력 → <strong>메인·서브·CTA 5세트</strong> 자동 생성</li>
+            <li>요청(보라) / 고수(그린) 2탭 구조, 결과 표 복사 기능</li>
+            <li>Claude.ai CORS 제약으로 OpenAI API 사용</li>
           </ul>
         </div>
         <div><div class="proj-col-title">기준 & 검증</div>
           <ul class="bullet-list">
-            <li><strong>기준:</strong> ±10M·ASA 5M 상한 등 제약 명세 후 계산</li>
-            <li>카피: '일단'·'막막'·'대충' 제외 조건으로 <strong>5회 이상 재디벨롭</strong></li>
+            <li><strong>핵심 기준:</strong> 고수 광고에서 고객 대상 표현 절대 금지 규칙 검수</li>
+            <li>메인·서브 각 8~16자 범위 준수 여부 실제 생성물로 반복 확인</li>
+            <li>5개 카피 소구점 중복 없는지 매 세트 검토</li>
           </ul>
         </div>
       </div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">생성 카피 히스토리 저장·비교 기능, 서비스 카테고리별 프롬프트 세분화 가능</div></div>
     </div>
-  </div>
 
-  <!-- PART B: Cowork -->
+  </div><!-- /section A -->
+
+  <!-- ── PART B: Cowork ── -->
   <div class="t1-section mt-24 c-teal">
     <div class="section-eyebrow c-teal">
       <span class="sec-icon">🖥</span>
-      <span class="sec-title">Claude Cowork — 실무 에이전트 자동화</span>
-      <span class="sec-badge">Projects 11–14</span>
+      <span class="sec-title">Claude Cowork</span>
+      <span class="sec-badge">Projects 07–09</span>
     </div>
 
+    <!-- P07 (구 P11) -->
     <div class="proj-card" style="--accent:#0AA888">
-      <div class="proj-header"><div class="proj-num">P 11</div><div><div class="proj-title">Airbridge 마케팅 리포트 자동화</div><div class="proj-sub">fetch_csv.py · 매일 4회 Slack DM · 🟢 현재 운영 중</div></div></div>
+      <div class="proj-header">
+        <div class="proj-num">P 07</div>
+        <div><div class="proj-title">Airbridge 마케팅 리포트 자동화</div><div class="proj-sub">fetch_csv.py · 매일 4회 Slack DM · 🟢 현재 운영 중</div></div>
+      </div>
       <div class="proj-tags"><span class="tag">Cowork 스케줄</span><span class="tag">Slack DM</span><span class="tag">CPR/CPI/CAC</span><span class="tag">state.json</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
           <ul class="bullet-list">
             <li>10:03 / 13:03 / 16:03 / 19:03 KST <strong>4회 자동 발송</strong></li>
             <li>DA/APP 채널별 CPR·CPI·CAC 표 형식 리포트</li>
+            <li>pythonw 시작프로그램 등록으로 작업 스케줄러 오류 우회</li>
           </ul>
         </div>
         <div><div class="proj-col-title">기준 & 검증</div>
@@ -508,7 +504,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
           </ul>
         </div>
       </div>
-      <div class="result-box mt-16">
+      <div class="result-box mt-14">
         <div class="result-label">실제 발송 포맷</div>
         <div class="result-code">[2026-05-14 16:03 KST] Airbridge 광고 성과
 DA  | facebook.business | CPR 4,608 | Req  246 | Cost  1,133,647
@@ -516,75 +512,65 @@ DA  | google.adwords    | CPR 5,357 | Req 1,781 | Cost  9,540,836
 APP | appier            | CPR 1,775 | Req  290 | CPI 1,483
 합계 Cost: 22,182,958원 · Request: 4,891건</div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">PC 꺼짐 시 누락 발생 → 서버 이관 또는 누락 감지 알러트 고도화. 개인 DM → 팀 채널 확장</div></div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">PC 꺼짐 시 누락 발생 → 서버 이관 또는 누락 감지 알러트 고도화. 개인 DM → 팀 채널 확장</div></div>
     </div>
 
+    <!-- P08 (구 P12) -->
     <div class="proj-card" style="--accent:#0AA888">
-      <div class="proj-header"><div class="proj-num">P 12</div><div><div class="proj-title">Slack 서비스 ID 조회 봇</div><div class="proj-sub">data.py · lookup.py · bot.py · Slack Bolt + Socket Mode</div></div></div>
+      <div class="proj-header">
+        <div class="proj-num">P 08</div>
+        <div><div class="proj-title">Slack 서비스 ID 조회 봇</div><div class="proj-sub">data.py · lookup.py · bot.py · Slack Bolt</div></div>
+      </div>
       <div class="proj-tags"><span class="tag">Slack Bolt</span><span class="tag">Socket Mode</span><span class="tag">1,148건</span><span class="tag">3종 검색</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
           <ul class="bullet-list">
-            <li>숫자→ID 조회, 텍스트→이름 조회, 부분 일치 검색</li>
+            <li>숫자→ID, 텍스트→이름, 부분 일치 검색 지원</li>
             <li>중복 ID 15건 자동 식별, 3파일 분리 구조</li>
           </ul>
         </div>
         <div><div class="proj-col-title">기준 & 검증</div>
           <ul class="bullet-list">
-            <li><strong>기준:</strong> Slack 의존성 분리 → lookup.py 독립 테스트로 로직 검증 먼저</li>
+            <li><strong>기준:</strong> Slack 의존성 분리 → lookup.py 독립 테스트로 로직 먼저 검증</li>
             <li>중복 ID 케이스 전수 확인, 넓은 검색어 30건 캡 적용</li>
           </ul>
         </div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">코드 완성, 배포 미완 — Slack App 생성 → 토큰 발급 → Socket Mode 활성화 단계 남음</div></div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">코드 완성, 배포 미완 — Slack App 생성 → 토큰 발급 → Socket Mode 활성화 단계 남음</div></div>
     </div>
 
+    <!-- P09 (구 P13) -->
     <div class="proj-card" style="--accent:#D97706">
-      <div class="proj-header"><div class="proj-num">P 13</div><div><div class="proj-title">광고 소재 이미지 파일명 일괄 리네이밍</div><div class="proj-sub">PowerShell .ps1 + .cmd 더블클릭 실행</div></div></div>
-      <div class="proj-tags"><span class="tag">PowerShell</span><span class="tag">156개 파일</span><span class="tag">CSV 매핑</span></div>
+      <div class="proj-header">
+        <div class="proj-num">P 09</div>
+        <div><div class="proj-title">파일명 일괄 리네이밍 자동화</div><div class="proj-sub">광고 소재 156개 + DA 분석 파일 85개+</div></div>
+      </div>
+      <div class="proj-tags"><span class="tag">PowerShell</span><span class="tag">156+85개 파일</span><span class="tag">CSV 매핑</span><span class="tag">인라인 삽입</span></div>
       <div class="proj-body">
         <div><div class="proj-col-title">목적 & 결과물</div>
           <ul class="bullet-list">
-            <li>156개 소재 이미지 → <strong>서비스명 기반 표준 파일명</strong> 일괄 변환</li>
-            <li>.cmd 더블클릭 실행, FAIL 목록 별도 출력</li>
+            <li>소재 이미지 156개 → <strong>서비스명 기반 표준 파일명</strong></li>
+            <li>DA 분석 파일 → <strong>DA_매체_날짜_내용</strong> 규칙 소급 적용</li>
+            <li>.cmd 더블클릭 실행, OK/SKIP/FAIL 로그 CSV 저장</li>
           </ul>
         </div>
         <div><div class="proj-col-title">기준 & 검증</div>
           <ul class="bullet-list">
             <li><strong>기준1:</strong> CSV 저장 형식 오류 → "CSV UTF-8(쉼표)" 명시로 해결</li>
-            <li><strong>기준2:</strong> 파일명 불가 문자 "/" → 단순 제거(가구조립설치)로 확정</li>
+            <li><strong>기준2:</strong> Drive 싱크 타이밍 오류 → 매핑 데이터 스크립트 내 인라인 삽입</li>
+            <li>FAIL 케이스 수동 확인 → 경로 문자·권한 이슈 각각 처리</li>
           </ul>
         </div>
       </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">일회성 스크립트 → 매핑 테이블 자동 업데이트 + 파일 탐지 자동화 연결 시 워크플로우화</div></div>
+      <div class="result-box mt-14">
+        <div class="result-label">변환 예시 (DA 파일)</div>
+        <div class="result-code">DA_메타_250915_고수ReON검토.xlsx  ← 메타_250915_고수ReON검토.xlsx
+DA_직방_250926_10월시뮬레이션.xlsx ← 직방_250926_10월시뮬레이션.xlsx</div>
+      </div>
+      <div class="improve-block mt-14"><div class="improve-label">향후 개선</div><div class="improve-text">일회성 스크립트 → Drive 주기 스캔 + 규칙 미준수 파일 자동 탐지 연결</div></div>
     </div>
 
-    <div class="proj-card" style="--accent:#D97706">
-      <div class="proj-header"><div class="proj-num">P 14</div><div><div class="proj-title">DA 파일 표준 명명 규칙 소급 적용</div><div class="proj-sub">DA_매체_날짜_내용.xlsx · 85개+ 파일</div></div></div>
-      <div class="proj-tags"><span class="tag">PowerShell</span><span class="tag">Google Drive</span><span class="tag">85개+ 파일</span><span class="tag">인라인 매핑</span></div>
-      <div class="proj-body">
-        <div><div class="proj-col-title">목적 & 결과물</div>
-          <ul class="bullet-list">
-            <li>Drive 내 분석 파일 제각각 명명 → <strong>DA_매체_날짜_내용</strong> 통일</li>
-            <li>OK 79 / SKIP 3 / FAIL 3, 로그 CSV 저장</li>
-          </ul>
-        </div>
-        <div><div class="proj-col-title">기준 & 검증</div>
-          <ul class="bullet-list">
-            <li><strong>기준:</strong> Drive 싱크 타이밍 오류 → 매핑 데이터 스크립트 내 <strong>인라인 삽입</strong>으로 해결</li>
-            <li>FAIL 3건 수동 확인 → 경로 문자·권한 이슈 각각 처리</li>
-          </ul>
-        </div>
-      </div>
-      <div class="result-box mt-16">
-        <div class="result-label">변환 예시</div>
-        <div class="result-code">DA_메타_250915_고수ReON검토.xlsx  ← 메타_250915_고수ReON검토.xlsx
-DA_직방_250926_10월시뮬레이션.xlsx ← 직방_250926_10월시뮬레이션.xlsx
-DA_통합_251229_코호트.xlsx         ← DA_251229_코호트.xlsx</div>
-      </div>
-      <div class="improve-block mt-16"><div class="improve-label">향후 개선</div><div class="improve-text">소급 완료, 신규 파일 강제 장치 없음 → Drive 주기 스캔 + 규칙 미준수 파일 탐지 자동화 필요</div></div>
-    </div>
-  </div>
+  </div><!-- /section B -->
 
   <!-- RETRO -->
   <div class="t1-section mt-24 mb-48">
@@ -595,26 +581,25 @@ DA_통합_251229_코호트.xlsx         ← DA_251229_코호트.xlsx</div>
     <div class="retro-grid">
       <div class="retro-card good">
         <div class="retro-card-title">✅ 잘 된 것들</div>
-        <div class="retro-item"><strong>말로 만드는 자동화</strong>14개 프로젝트 모두 코드를 직접 작성하지 않았다. 요구사항 설명·오류 공유·방향 조정만으로 동작하는 시스템이 만들어졌다.</div>
+        <div class="retro-item"><strong>말로 만드는 자동화</strong>9개 프로젝트 모두 코드를 직접 작성하지 않았다. 요구사항 설명·오류 공유·방향 조정만으로 동작하는 시스템이 만들어졌다.</div>
         <div class="retro-item"><strong>디버깅 협업</strong>0x80070002 같은 에러 코드를 붙여넣으면 즉시 원인·해결법이 나왔다. 혼자였으면 수 시간이 걸렸을 문제들.</div>
-        <div class="retro-item"><strong>반복 작업 일회성 해소</strong>파일 리네이밍 두 프로젝트는 수작업 수 시간 → 스크립트 한 번으로 처리.</div>
-        <div class="retro-item"><strong>환경 제약 우회</strong>Slack 차단 → GitHub Pages, 네트워크 제한 → MCP Artifact, Drive 싱크 오류 → 인라인 삽입. 막히면 돌아가는 길을 찾았다.</div>
+        <div class="retro-item"><strong>환경 제약 우회</strong>Slack 차단 → GitHub Pages, 네트워크 제한 → MCP Artifact, Drive 싱크 오류 → 인라인 삽입.</div>
       </div>
       <div class="retro-card bad">
         <div class="retro-card-title">⚠ 한계와 솔직한 평가</div>
-        <div class="retro-item"><strong>환경 의존성</strong>Cowork 스케줄은 PC·앱이 켜져있어야 실행된다. 서버 기반이었다면 훨씬 안정적이었을 것이다.</div>
+        <div class="retro-item"><strong>환경 의존성</strong>Cowork 스케줄은 PC·앱이 켜져있어야 실행된다. 서버 기반이었다면 훨씬 안정적.</div>
         <div class="retro-item"><strong>배포 마일리지</strong>Slack 봇은 코드 완성 후 배포 단계에서 멈췄다. 인프라 설정·토큰 발급은 여전히 개발자 영역.</div>
         <div class="retro-item"><strong>멱등성 관리</strong>자동화가 오래 실행될수록 day-boundary 같은 edge case가 나타난다. 설계 초기부터 따져야 한다.</div>
-        <div class="retro-item"><strong>미완 프로젝트</strong>리포트 파이프라인 HTML·업로드·Slack, 챗봇 팀 공유, BigQuery 스케줄러 연동이 미완 상태.</div>
       </div>
     </div>
     <div class="closing-quote mt-24">
       Claude Cowork는 <strong>"개발자 없이 자동화"를 완전히 가능하게 해주는 도구는 아니다.</strong> 하지만 개발자 없이 할 수 있는 자동화의 범위를 확실히 넓혀준다. 특히 <strong>데이터 가공, 파일 처리, 반복 발송처럼 로직이 명확한 업무</strong>일수록 효과가 크다.
     </div>
   </div>
-</div>
 
-<!-- ══════════════════ TAB 2 ══════════════════ -->
+</div><!-- /tab0 -->
+
+<!-- ══ TAB 2 ══ -->
 <div class="tab-panel" id="tab1">
   <div class="t2-wrap">
     <div class="t2-header">
@@ -632,7 +617,7 @@ DA_통합_251229_코호트.xlsx         ← DA_251229_코호트.xlsx</div>
           <div class="t2-bubble">안녕하세요! 서비스 ID나 서비스명을 입력하면 바로 찾아드립니다.<br><br>
           • 숫자 입력 → ID로 조회 (예: <strong>103</strong>)<br>
           • 한글 입력 → 이름으로 검색 (예: <strong>테니스</strong>)<br>
-          • 카테고리 코드도 검색 가능 (예: <strong>cat1_과외</strong>)</div>
+          • 카테고리 코드도 검색 가능</div>
         </div>
       </div>
       <div class="quick-chips">
@@ -647,98 +632,90 @@ DA_통합_251229_코호트.xlsx         ← DA_251229_코호트.xlsx</div>
         <button class="t2-send" onclick="sendLookup()">➤</button>
       </div>
     </div>
-    <div class="t2-hint">ID와 서비스명 양방향 검색 · 1:N 매핑 자동 처리 · 카테고리 계층 표시</div>
+    <div class="t2-hint">ID·서비스명 양방향 검색 · 1:N 매핑 처리 · 카테고리 계층 표시</div>
   </div>
 </div>
 
-<!-- ══════════════════ TAB 3 — COPY GENERATOR (iframe) ══════════════════ -->
+<!-- ══ TAB 3 ══ -->
 <div class="tab-panel" id="tab2">
-  <iframe id="copy-gen-frame" src="soomgo_copy_generator_1.html" title="광고 카피 생성기"></iframe>
+  <iframe id="copy-gen-frame" src="copy_generator.html" title="광고 카피 생성기"></iframe>
 </div>
 
 <script>
-/* ── TAB SWITCH ── */
-function switchTab(n) {
-  document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active', i===n));
-  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===n));
+function switchTab(n){
+  document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===n));
 }
 
-/* ══════ SERVICE ID DATA ══════ */
-const SERVICE_DATA = [
-  {id:7,name:"가야금레슨",cat1_id:55,cat1:"과외",cat2_id:228,cat2:"음악"},
-  {id:8,name:"바이올린레슨",cat1_id:55,cat1:"과외",cat2_id:228,cat2:"음악"},
-  {id:9,name:"피아노레슨",cat1_id:55,cat1:"과외",cat2_id:228,cat2:"음악"},
-  {id:10,name:"플루트레슨",cat1_id:55,cat1:"과외",cat2_id:228,cat2:"음악"},
-  {id:14,name:"영어과외",cat1_id:55,cat1:"과외",cat2_id:229,cat2:"어학"},
-  {id:15,name:"수학과외",cat1_id:55,cat1:"과외",cat2_id:230,cat2:"학습"},
-  {id:23,name:"발레레슨",cat1_id:55,cat1:"과외",cat2_id:231,cat2:"댄스"},
-  {id:24,name:"댄스레슨",cat1_id:55,cat1:"과외",cat2_id:231,cat2:"댄스"},
-  {id:25,name:"힙합댄스",cat1_id:55,cat1:"과외",cat2_id:231,cat2:"댄스"},
-  {id:36,name:"수영레슨",cat1_id:55,cat1:"과외",cat2_id:232,cat2:"스포츠"},
-  {id:37,name:"테니스레슨",cat1_id:55,cat1:"과외",cat2_id:232,cat2:"스포츠"},
-  {id:38,name:"골프레슨",cat1_id:55,cat1:"과외",cat2_id:232,cat2:"스포츠"},
-  {id:39,name:"헬스PT",cat1_id:55,cat1:"과외",cat2_id:232,cat2:"스포츠"},
-  {id:54,name:"cat1_이사/청소",cat1_id:54,cat1:"이사/청소",cat2_id:0,cat2:""},
-  {id:55,name:"cat1_과외",cat1_id:55,cat1:"과외",cat2_id:0,cat2:""},
-  {id:100,name:"이사",cat1_id:54,cat1:"이사/청소",cat2_id:233,cat2:"이사"},
-  {id:101,name:"청소",cat1_id:54,cat1:"이사/청소",cat2_id:234,cat2:"청소"},
-  {id:102,name:"에어컨청소",cat1_id:54,cat1:"이사/청소",cat2_id:234,cat2:"청소"},
-  {id:103,name:"테니스레슨",cat1_id:55,cat1:"과외",cat2_id:232,cat2:"스포츠"},
-  {id:110,name:"인테리어",cat1_id:60,cat1:"인테리어",cat2_id:240,cat2:"인테리어"},
-  {id:111,name:"욕실인테리어",cat1_id:60,cat1:"인테리어",cat2_id:240,cat2:"인테리어"},
-  {id:112,name:"주방인테리어",cat1_id:60,cat1:"인테리어",cat2_id:240,cat2:"인테리어"},
-  {id:120,name:"웨딩촬영",cat1_id:62,cat1:"사진/영상",cat2_id:245,cat2:"사진"},
-  {id:121,name:"돌잔치촬영",cat1_id:62,cat1:"사진/영상",cat2_id:245,cat2:"사진"},
-  {id:130,name:"번역",cat1_id:65,cat1:"전문직",cat2_id:250,cat2:"번역"},
-  {id:131,name:"세금신고",cat1_id:65,cat1:"전문직",cat2_id:251,cat2:"세무"},
-  {id:140,name:"가구조립설치",cat1_id:54,cat1:"이사/청소",cat2_id:233,cat2:"이사"},
-  {id:150,name:"에어컨설치",cat1_id:70,cat1:"설치/수리",cat2_id:260,cat2:"가전"},
-  {id:151,name:"보일러수리",cat1_id:70,cat1:"설치/수리",cat2_id:260,cat2:"가전"},
+/* ── SERVICE ID DATA ── */
+const SD=[
+  {id:7,name:"가야금레슨",c1i:55,c1:"과외",c2i:228,c2:"음악"},
+  {id:8,name:"바이올린레슨",c1i:55,c1:"과외",c2i:228,c2:"음악"},
+  {id:9,name:"피아노레슨",c1i:55,c1:"과외",c2i:228,c2:"음악"},
+  {id:10,name:"플루트레슨",c1i:55,c1:"과외",c2i:228,c2:"음악"},
+  {id:14,name:"영어과외",c1i:55,c1:"과외",c2i:229,c2:"어학"},
+  {id:15,name:"수학과외",c1i:55,c1:"과외",c2i:230,c2:"학습"},
+  {id:23,name:"발레레슨",c1i:55,c1:"과외",c2i:231,c2:"댄스"},
+  {id:24,name:"댄스레슨",c1i:55,c1:"과외",c2i:231,c2:"댄스"},
+  {id:25,name:"힙합댄스",c1i:55,c1:"과외",c2i:231,c2:"댄스"},
+  {id:36,name:"수영레슨",c1i:55,c1:"과외",c2i:232,c2:"스포츠"},
+  {id:37,name:"테니스레슨",c1i:55,c1:"과외",c2i:232,c2:"스포츠"},
+  {id:38,name:"골프레슨",c1i:55,c1:"과외",c2i:232,c2:"스포츠"},
+  {id:39,name:"헬스PT",c1i:55,c1:"과외",c2i:232,c2:"스포츠"},
+  {id:54,name:"cat1_이사/청소",c1i:54,c1:"이사/청소",c2i:0,c2:""},
+  {id:55,name:"cat1_과외",c1i:55,c1:"과외",c2i:0,c2:""},
+  {id:100,name:"이사",c1i:54,c1:"이사/청소",c2i:233,c2:"이사"},
+  {id:101,name:"청소",c1i:54,c1:"이사/청소",c2i:234,c2:"청소"},
+  {id:102,name:"에어컨청소",c1i:54,c1:"이사/청소",c2i:234,c2:"청소"},
+  {id:103,name:"테니스레슨",c1i:55,c1:"과외",c2i:232,c2:"스포츠"},
+  {id:110,name:"인테리어",c1i:60,c1:"인테리어",c2i:240,c2:"인테리어"},
+  {id:111,name:"욕실인테리어",c1i:60,c1:"인테리어",c2i:240,c2:"인테리어"},
+  {id:112,name:"주방인테리어",c1i:60,c1:"인테리어",c2i:240,c2:"인테리어"},
+  {id:120,name:"웨딩촬영",c1i:62,c1:"사진/영상",c2i:245,c2:"사진"},
+  {id:121,name:"돌잔치촬영",c1i:62,c1:"사진/영상",c2i:245,c2:"사진"},
+  {id:130,name:"번역",c1i:65,c1:"전문직",c2i:250,c2:"번역"},
+  {id:131,name:"세금신고",c1i:65,c1:"전문직",c2i:251,c2:"세무"},
+  {id:140,name:"가구조립설치",c1i:54,c1:"이사/청소",c2i:233,c2:"이사"},
+  {id:150,name:"에어컨설치",c1i:70,c1:"설치/수리",c2i:260,c2:"가전"},
+  {id:151,name:"보일러수리",c1i:70,c1:"설치/수리",c2i:260,c2:"가전"},
 ];
 
-function lookupService(q) {
-  q = q.trim();
-  if (!q) return [];
-  if (/^\d+$/.test(q)) return SERVICE_DATA.filter(d => d.id === parseInt(q));
-  const lo = q.toLowerCase();
-  const exact = SERVICE_DATA.filter(d => d.name.toLowerCase() === lo || d.cat1.toLowerCase() === lo);
-  return exact.length ? exact : SERVICE_DATA.filter(d =>
-    d.name.toLowerCase().includes(lo) || d.cat1.toLowerCase().includes(lo) || d.cat2.toLowerCase().includes(lo)
-  );
+function lookupSvc(q){
+  q=q.trim();
+  if(!q)return[];
+  if(/^\d+$/.test(q))return SD.filter(d=>d.id===parseInt(q));
+  const lo=q.toLowerCase();
+  const ex=SD.filter(d=>d.name.toLowerCase()===lo||d.c1.toLowerCase()===lo);
+  return ex.length?ex:SD.filter(d=>d.name.toLowerCase().includes(lo)||d.c1.toLowerCase().includes(lo)||d.c2.toLowerCase().includes(lo));
 }
-function fmtResults(items, q) {
-  if (!items.length) return `<em style="color:var(--text3)">"${q}"에 해당하는 서비스가 없어요.</em>`;
-  const shown = items.slice(0, 30);
-  let html = shown.map(d => {
-    const cat = d.cat2 ? `${d.cat1}(${d.cat1_id}) › ${d.cat2}(${d.cat2_id})` : `${d.cat1}(${d.cat1_id})`;
-    return `<div class="result-row"><span class="result-id">ID ${d.id}</span> → <span class="result-name">${d.name}</span> <span class="result-cat">(${cat})</span></div>`;
+function fmtR(items,q){
+  if(!items.length)return`<em style="color:var(--text3)">"${q}"에 해당하는 서비스가 없어요.</em>`;
+  const sh=items.slice(0,30);
+  let h=sh.map(d=>{
+    const cat=d.c2?`${d.c1}(${d.c1i}) › ${d.c2}(${d.c2i})`:`${d.c1}(${d.c1i})`;
+    return`<div class="result-row"><span class="result-id">ID ${d.id}</span> → <span class="result-name">${d.name}</span> <span class="result-cat">(${cat})</span></div>`;
   }).join('');
-  if (items.length > 30) html += `<div class="result-row" style="color:var(--text3)">… 외 ${items.length-30}건 더 있음</div>`;
-  return html;
+  if(items.length>30)h+=`<div class="result-row" style="color:var(--text3)">… 외 ${items.length-30}건 더 있음</div>`;
+  return h;
 }
-function addT2Msg(role, html) {
-  const msgs = document.getElementById('chatMessages');
-  const div = document.createElement('div');
-  div.className = `t2-msg ${role}`;
-  const av = `<div class="t2-msg-av">${role==='bot'?'🔍':'👤'}</div>`;
-  div.innerHTML = `${role==='bot'?av:''}<div class="t2-bubble">${html}</div>${role==='user'?av:''}`;
-  msgs.appendChild(div);
-  msgs.scrollTop = msgs.scrollHeight;
+function addT2(role,html){
+  const m=document.getElementById('chatMessages');
+  const d=document.createElement('div');
+  d.className=`t2-msg ${role}`;
+  const av=`<div class="t2-msg-av">${role==='bot'?'🔍':'👤'}</div>`;
+  d.innerHTML=`${role==='bot'?av:''}<div class="t2-bubble">${html}</div>${role==='user'?av:''}`;
+  m.appendChild(d);m.scrollTop=m.scrollHeight;
 }
-function doLookup(q) {
-  addT2Msg('user', q);
-  const r = lookupService(q);
-  const html = r.length
-    ? `<div>🔍 <strong>${r.length}건</strong> 검색됨</div><div style="margin-top:8px">${fmtResults(r,q)}</div>`
-    : fmtResults([], q);
-  setTimeout(() => addT2Msg('bot', html), 200);
+function doLookup(q){
+  addT2('user',q);
+  const r=lookupSvc(q);
+  const h=r.length?`<div>🔍 <strong>${r.length}건</strong> 검색됨</div><div style="margin-top:6px">${fmtR(r,q)}</div>`:fmtR([],q);
+  setTimeout(()=>addT2('bot',h),180);
 }
-function sendLookup() {
-  const inp = document.getElementById('lookupInput');
-  const q = inp.value.trim();
-  if (!q) return;
-  inp.value = '';
-  doLookup(q);
+function sendLookup(){
+  const inp=document.getElementById('lookupInput');
+  const q=inp.value.trim();if(!q)return;
+  inp.value='';doLookup(q);
 }
 </script>
 </body>
